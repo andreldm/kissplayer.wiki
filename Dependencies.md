@@ -17,13 +17,15 @@
 - **[libXinerama](http://cgit.freedesktop.org/xorg/lib/libXinerama/)** - MIT/X derivate License
 
 ## Installing from Official Repository
+It's assumed you already have gcc/g++ and autotools properly installed.
+
 - **Arch Linux**
 
         pacman -S fmodex taglib fltk sqlite libpng zlib curl libxpm libxtst libxft libxinerama
 
 - **Fedora**
 
-        TODO
+        yum install taglib-devel fltk-devel libsqlite3x-devel libpng-devel zlib libcurl-devel libXpm-devel libXtst-devel libXft-devel libXinerama-devel gettext-devel
 
 - **Ubuntu**
 
