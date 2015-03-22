@@ -1,6 +1,6 @@
 # Dependencies
 
-- **[FMOD Ex](http://www.fmod.org/download/#FMODExAPIDownloads) >= 4.44.xx** - Free for non-comercial
+- **[FMOD Ex](http://www.fmod.org/download-previous-products/#FMODExAPIDownloads) >= 4.44.xx** - Free for non-comercial
     - Considering an opensource replacement - [Issue #16](../issues/16)
 - **[TagLib](http://taglib.github.io/) >= 1.8** - LGLP or MPL
 - **[FLTK](http://www.fltk.org/software.php) >= 1.3.2** - LGLP
@@ -21,13 +21,15 @@
 
         pacman -S fmodex taglib fltk sqlite libpng zlib curl libxpm libxtst libxft libxinerama
 
-- **Ubuntu**
-
-        TODO
-
 - **Fedora**
 
         TODO
+
+- **Ubuntu**
+
+        apt-get install libtag1-dev libfltk1.3-dev libsqlite3-dev libpng12-dev zlib1g-dev libcurl4-openssl-dev libxpm-dev libxtst-dev libxft-dev libxinerama-dev
+
+Note: FMOD has to be installed manually.
 
 ## Building under MinGW/MSYS
 
