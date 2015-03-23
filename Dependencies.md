@@ -9,14 +9,14 @@
 - **[zlib](http://zlib.net/)** - zlib License
 - **[Libcurl](http://curl.haxx.se/download.html)** - MIT/X derivate License
 
-## Additional Linux Dependencies
+#### Additional Linux Dependencies
 
 - **[libXpm](http://cgit.freedesktop.org/xorg/lib/libXpm/)** - MIT/X derivate License
 - **[libXtst](http://cgit.freedesktop.org/xorg/lib/libXtst/)** - MIT/X derivate License
 - **[libXft](http://cgit.freedesktop.org/xorg/lib/libXft/)** - MIT/X derivate License
 - **[libXinerama](http://cgit.freedesktop.org/xorg/lib/libXinerama/)** - MIT/X derivate License
 
-## Installing from Official Repository
+## Installing on Linux
 It's assumed you already have gcc/g++ and autotools properly installed.
 
 - **Arch Linux**
@@ -25,68 +25,43 @@ It's assumed you already have gcc/g++ and autotools properly installed.
 
 - **Fedora**
 
-        yum install taglib-devel fltk-devel libsqlite3x-devel libpng-devel zlib libcurl-devel libXpm-devel libXtst-devel libXft-devel libXinerama-devel gettext-devel
+        yum install taglib-devel fltk-devel libsqlite3x-devel libpng-devel zlib libcurl-devel \
+        libXpm-devel libXtst-devel libXft-devel libXinerama-devel gettext-devel
+
+> FMOD has to be manually installed, check instructions below.
 
 - **Ubuntu**
 
-        apt-get install libtag1-dev libfltk1.3-dev libsqlite3-dev libpng12-dev zlib1g-dev libcurl4-openssl-dev libxpm-dev libxtst-dev libxft-dev libxinerama-dev
+        apt-get install libtag1-dev libfltk1.3-dev libsqlite3-dev libpng12-dev zlib1g-dev \
+        libcurl4-openssl-dev libxpm-dev libxtst-dev libxft-dev libxinerama-dev
 
-Note: FMOD has to be installed manually.
+> FMOD has to be manually installed, check instructions below.
 
-## Building under MinGW/MSYS
+## Installing on Windows
+For Windows, MSYS2 is the platform used for development.<br/>
+MSVC and other environments are not supported.
 
-- **zlib**
-    * Download the source and extract
-    * On a MSYS prompt, run cp win32/Makefile.gcc makefile
-    * Then run:
-        * export INCLUDE_PATH=/usr/local/include
-        * export LIBRARY_PATH=/usr/local/lib
-        * export BINARY_PATH=/usr/local/bin
-        * make && make install
-    * Move the bin, include and lib folders from <msys-root>/usr/local to mingw/
+- Download and install [MSYS2](https://msys2.github.io/)
+- Then install the dependencies:
 
-- **libpng**
-    * Download the source and extract
-    * On a MSYS prompt, run cp scripts/makefile.msys makefile
-    * Then run make && make install
-    * Move the bin, include and lib folders from <msys-root>/usr/local to mingw/
-    * Alternatively you can build using cmake to build
+        pacman -S make gettext automake autoconf libtool mingw-w64-i686-gcc mingw-w64-i686-fltk \
+        mingw-w64-i686-sqlite3 mingw-w64-i686-taglib mingw-w64-i686-curl
 
-- **Libcurl**
-    * Download the source and extract
-    * Follow instructions at docs/INSTALL
-    * Take a look the 'Disabling Specific Protocols' section
-    * Use the windows prompt and mingw32-make
-    * After building, move lib/libcurl.a to mingw/lib and include/curl to mingw/include
+> FMOD has to be manually installed, check instructions below.<br/>
+> Even though MSYS2 supports a 64-bit toolchain, FMOD is 32-bit only for GCC.
 
-- **SQLite**
-    * Download the source-autoconf, not the amalgamation
-    * Run ./configure on MSYS
-    * You might need to disable your antivirus temporaly(Avast! here)
-    * Run make && make install
-    * Move the bin, include and lib folders from <msys-root>/usr/local to mingw/
-    * If libtool complains, check if this is your problem: [Link](http://stackoverflow.com/a/20034970/3109776)
+## FMOD
+- As FMOD is not opensource, thus not present in some repositories, download the programmers' API.
+- On Windows, you can run the installer or just extract its content with 7zip.
+- Browse to "api" folder.
+- Linux:
 
-- **FLTK**
-    * Download the source and extract
-    * You might define if JPEG, PNG and ZLIB will be builtin, system shared or let configure decide
-    * Check ./configure --help
-    * Run ./configure <options> && make && make install
-    * Alternatively you can build using cmake to build, check README.CMake.txt
-    * Move the bin, include and lib folders from <msys-root>/usr/local to mingw/
+        mkdir /usr/local/include/fmodex
+        mv inc/* /usr/local/include/fmodex
+        mv lib/*.a /usr/local/lib
 
-- **TagLib**
-    * Download the source and extract
-    * Here you should use Cmake, if it's not installed, do so
-    * Using the windows prompt: cmake -G "MinGW Makefiles" -DWITH_MP4=ON -DWITH_ASF=ON
-    * Run mingw32-make && mingw32-make install
-    * Move the bin, include and lib folders from "Program Files"/taglib to mingw/
-    * You might be able to use the "MSYS Makefiles" generator as well while using MSYS
+- Windows(MSYS2 shell):
 
-- **FMOD Ex**
-    * As FMOD is not opensource, download the programmers' API for windows
-    * You can run the installer or just extract its content with 7zip
-    * On the api folder:
-        * Rename the "inc" folder to "include"
-        * Create a "bin" folder and move the dlls to it
-        * Move the bin, include and lib folders from <msys-root>/usr/local to mingw/
+        mv inc/* /c/<msys-root>/mingw32/include
+        mv lib/*.a /c/<msys-root>/mingw32/lib
+        mv fmodex.dll fmodexL.dll /c/msys64/mingw32/bin
