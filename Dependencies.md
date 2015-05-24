@@ -51,7 +51,7 @@ MSVC and other environments are not supported.
 > Even though MSYS2 supports a 64-bit toolchain, FMOD is 32-bit only for GCC.
 
 ## FMOD
-- As FMOD is not opensource, thus not present in some repositories, download the programmers' API.
+- As FMOD is not opensource, thus not present in some repositories, [download](http://www.fmod.org/download-previous-products#FMODExAPIDownloads) the programmers' API.
 - On Windows, you can run the installer or just extract its content with 7zip.
 - Browse to "api" folder.
 - Linux:
