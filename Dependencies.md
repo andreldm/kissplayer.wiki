@@ -45,7 +45,19 @@ MSVC and other environments are not supported.
 - Then install the dependencies:
 
         pacman -S make gettext automake autoconf libtool mingw-w64-i686-gcc mingw-w64-i686-fltk \
-        mingw-w64-i686-sqlite3 mingw-w64-i686-taglib mingw-w64-i686-curl
+        mingw-w64-i686-sqlite3 mingw-w64-i686-taglib
+
+- You can install curl(mingw-w64-i686-curl) using pacman, but it's built with lots of options, so it's bloated for kissplayer. Here are the steps to compile it as light as possible and static:
+
+        curl http://curl.haxx.se/download/curl-7.42.1.tar.gz -o curl.tar.gz
+        tar xf curl.tar.gz
+        cd curl-7.42.1
+        ./configure --prefix=/mingw32 --disable-shared --disable-ftp --disable-file --disable-ldap \
+        --disable-ldaps --disable-rtsp --disable-dict --disable-telnet --disable-tftp \
+        --disable-pop3 --disable-imap --disable-smb --disable-smtp --disable-gopher \
+        --disable-manual --without-ssl --without-libssh2 --without-librtmp \
+        --without-libidn --without-nghttp2
+        make && make install
 
 > FMOD has to be manually installed, check instructions below.<br/>
 > Even though MSYS2 supports a 64-bit toolchain, FMOD is 32-bit only for GCC.
