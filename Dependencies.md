@@ -49,7 +49,7 @@ MSVC and other environments are not supported.
 
 - You can install curl(mingw-w64-i686-curl) using pacman, but it's built with lots of options, so it's bloated for kissplayer. Here are the steps to compile it as light as possible and static:
 
-        curl http://curl.haxx.se/download/curl-7.42.1.tar.gz -o curl.tar.gz
+        curl https://curl.haxx.se/download/curl-7.42.1.tar.gz -o curl.tar.gz
         tar xf curl.tar.gz
         cd curl-7.42.1
         ./configure --prefix=/mingw32 --disable-shared --disable-ftp --disable-file --disable-ldap \
